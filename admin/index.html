@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="./assets.css" />
+</head>
+<body>
+  <div class="admin-wrapper">
+    <aside class="admin-sidebar" aria-label="Sidebar navigation">
+      <div class="sidebar-header">
+        <div class="brand"><i class="fas fa-cog"></i> Admin Panel</div>
+        <div class="subtitle">Manage your Arun Sweets clone store.</div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="../index.html" class="nav-link"><i class="fas fa-store"></i> View Store</a>
+        <a href="./index.html" class="nav-link" data-page="dashboard"><i class="fas fa-layer-group"></i> Categories &amp; Subcategories</a>
+        <a href="./products.html" class="nav-link" data-page="products"><i class="fas fa-box-open"></i> Add Products</a>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+      <div class="container">
+        <div class="page-title">Dashboard</div>
+
+        <div id="flash-container"></div>
+
+        <p class="admin-lead">
+          Set up your store in order: <strong>1) Category</strong> (e.g. Sweets) →
+          <strong>2) Subcategory</strong> (e.g. Kovilpatti Sweets) →
+          <strong>3) <a href="products.html">Add Products</a></strong>.
+          The website reads products directly from your browser's local storage via <code>js/data-store.js</code> —
+          just open any page in a normal browser, no server setup required.
+          Home page tabs match these slugs when possible: <span class="pill">sweets</span>, <span class="pill">snacks</span>,
+          <span class="pill">bakes</span>, <span class="pill">podi-thokku</span>, <span class="pill">gifts</span>
+          (the shop also treats <strong>Savouries</strong> like snacks).
+          Image files should live in the project <code>image/</code> folder — enter the filename when adding a product.
+        </p>
+
+        <div class="admin-card" id="add-category">
+          <h2><i class="fas fa-folder-plus"></i> Add Category</h2>
+          <p class="admin-hint">Example: <strong>Sweets</strong> — appears as a main group on your site (URL uses the slug, e.g. <code>?cat=sweets</code>).</p>
+          <form class="admin-form" id="form-add-category">
+            <div class="admin-row admin-row-1">
+              <div class="admin-field">
+                <label>Category Name</label>
+                <input name="name" type="text" placeholder="e.g., Sweets" required />
+              </div>
+            </div>
+            <div class="admin-actions">
+              <button class="btn-admin primary" type="submit"><i class="fas fa-save"></i> Save Category</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-card" id="add-subcategory">
+          <h2><i class="fas fa-code-branch"></i> Add Subcategory</h2>
+          <p class="admin-hint">Example: under Sweets, add <strong>Kovilpatti Sweets</strong> — then add products to that subcategory. Site link: <code>sweets.html?sub=kovilpatti-sweets</code> (slug auto-generated from the name).</p>
+          <form class="admin-form" id="form-add-subcategory">
+            <div class="admin-row admin-row-1">
+              <div class="admin-field">
+                <label>Parent Category</label>
+                <select name="category_id" id="subcategory-parent-select" required>
+                  <option value="">Select Category...</option>
+                </select>
+              </div>
+              <div class="admin-field">
+                <label>Subcategory Name</label>
+                <input name="name" type="text" placeholder="e.g., Kovilpatti Sweets" required />
+              </div>
+            </div>
+            <div class="admin-actions">
+              <button class="btn-admin primary" type="submit"><i class="fas fa-save"></i> Save Subcategory</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-card" id="existing-categories">
+          <h2><i class="fas fa-list"></i> Existing Categories</h2>
+          <table class="admin-table">
+            <thead>
+              <tr><th>Name</th><th>Slug (for website URLs)</th><th>Action</th></tr>
+            </thead>
+            <tbody id="categories-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="admin-card" id="existing-subcategories">
+          <h2><i class="fas fa-list-ul"></i> Existing Subcategories</h2>
+          <table class="admin-table">
+            <thead>
+              <tr><th>Subcategory</th><th>Slug</th><th>Parent Category</th><th>Action</th></tr>
+            </thead>
+            <tbody id="subcategories-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="admin-card admin-card-cta">
+          <h2><i class="fas fa-box-open"></i> Next: Add products</h2>
+          <p class="admin-hint">Choose the same category and subcategory when creating a product so it appears under the right filters on <a href="../sweets.html">Sweets</a>.</p>
+          <a class="btn-admin primary" href="products.html"><i class="fas fa-plus"></i> Go to Add Products</a>
+        </div>
+
+        <div class="admin-card">
+          <h2><i class="fas fa-triangle-exclamation"></i> Reset Data</h2>
+          <p class="admin-hint">Wipes anything you've added/edited here and restores the original migrated catalog (28 products, 5 categories, 12 subcategories).</p>
+          <button class="btn-admin danger" id="btn-reset-data" type="button">Reset to Original Data</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/data-store.js"></script>
+  <script src="./admin.js"></script>
+  <script>
+    (function () {
+      const { h, showFlash, renderFlash, setActiveNav } = window.BGN_ADMIN;
+      setActiveNav('dashboard');
+      renderFlash();
+
+      function populateParentSelect() {
+        const sel = document.getElementById('subcategory-parent-select');
+        const cats = BGN_DATA.getCategories();
+        sel.innerHTML = '<option value="">Select Category...</option>' +
+          cats.map(c => `<option value="${c.id}">${h(c.name)}</option>`).join('');
+      }
+
+      function renderCategories() {
+        const cats = BGN_DATA.getCategories();
+        const tbody = document.getElementById('categories-tbody');
+        if (!cats.length) {
+          tbody.innerHTML = '<tr><td colspan="3">No categories yet. Add one above.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = cats.map(c => `
+          <tr>
+            <td><b>${h(c.name)}</b></td>
+            <td><span class="pill">${h(c.slug)}</span></td>
+            <td>
+              <a class="btn-admin danger" href="#" data-delete-category="${c.id}">
+                <i class="fas fa-trash"></i> Delete
+              </a>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      function renderSubcategories() {
+        const subs = BGN_DATA.getSubcategories();
+        const cats = BGN_DATA.getCategories();
+        const catName = {};
+        cats.forEach(c => { catName[c.id] = c.name; });
+        const tbody = document.getElementById('subcategories-tbody');
+        if (!subs.length) {
+          tbody.innerHTML = '<tr><td colspan="4">No subcategories yet. Add one above after creating a category.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = subs.map(s => `
+          <tr>
+            <td><b>${h(s.name)}</b></td>
+            <td><span class="pill">${h(s.slug)}</span></td>
+            <td>${h(catName[s.category_id] || '—')}</td>
+            <td>
+              <a class="btn-admin danger" href="#" data-delete-subcategory="${s.id}">
+                <i class="fas fa-trash"></i> Delete
+              </a>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      function renderAll() {
+        populateParentSelect();
+        renderCategories();
+        renderSubcategories();
+      }
+
+      document.getElementById('form-add-category').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = e.target.elements['name'].value;
+        const result = BGN_DATA.addCategory(name);
+        showFlash(result.success ? 'success' : 'error', result.message);
+        window.location.reload();
+      });
+
+      document.getElementById('form-add-subcategory').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const categoryId = e.target.elements['category_id'].value;
+        const name = e.target.elements['name'].value;
+        const result = BGN_DATA.addSubcategory(categoryId, name);
+        showFlash(result.success ? 'success' : 'error', result.message);
+        window.location.reload();
+      });
+
+      document.getElementById('categories-tbody').addEventListener('click', (e) => {
+        const el = e.target.closest('[data-delete-category]');
+        if (!el) return;
+        e.preventDefault();
+        if (!confirm('Delete this category and its subcategories?')) return;
+        const result = BGN_DATA.deleteCategory(el.getAttribute('data-delete-category'));
+        showFlash(result.success ? 'success' : 'error', result.message);
+        window.location.reload();
+      });
+
+      document.getElementById('subcategories-tbody').addEventListener('click', (e) => {
+        const el = e.target.closest('[data-delete-subcategory]');
+        if (!el) return;
+        e.preventDefault();
+        if (!confirm('Delete this subcategory?')) return;
+        const result = BGN_DATA.deleteSubcategory(el.getAttribute('data-delete-subcategory'));
+        showFlash(result.success ? 'success' : 'error', result.message);
+        window.location.reload();
+      });
+
+      document.getElementById('btn-reset-data').addEventListener('click', () => {
+        if (!confirm('This will discard all admin changes and restore the original migrated catalog. Continue?')) return;
+        const result = BGN_DATA.resetToSeedData();
+        showFlash('success', result.message);
+        window.location.reload();
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

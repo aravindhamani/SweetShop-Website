@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Products | Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="./assets.css" />
+</head>
+<body>
+  <div class="admin-wrapper">
+    <aside class="admin-sidebar" aria-label="Sidebar navigation">
+      <div class="sidebar-header">
+        <div class="brand"><i class="fas fa-cog"></i> Admin Panel</div>
+        <div class="subtitle">Manage your Arun Sweets clone store.</div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="../index.html" class="nav-link"><i class="fas fa-store"></i> View Store</a>
+        <a href="./index.html" class="nav-link" data-page="dashboard"><i class="fas fa-layer-group"></i> Categories &amp; Subcategories</a>
+        <a href="./products.html" class="nav-link" data-page="products"><i class="fas fa-box-open"></i> Add Products</a>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+      <div class="container">
+        <div class="page-title">Add Products</div>
+
+        <div id="flash-container"></div>
+
+        <p class="admin-lead">
+          <strong>Step 1–2:</strong> <a href="index.html">Categories &amp; Subcategories</a> &nbsp;→&nbsp;
+          <strong>Step 3:</strong> Add product here. Pick the same category and subcategory so it shows on
+          <a href="../sweets.html">sweets.html</a> with <code>?cat=…</code> and <code>?sub=…</code> (match the slugs from the dashboard).
+        </p>
+
+        <div class="admin-card">
+          <h2 id="form-heading"><i class="fas fa-box"></i> Add New Product</h2>
+
+          <form class="admin-form" id="form-add-product">
+            <input type="hidden" name="product_id" value="" />
+
+            <div class="admin-row-1">
+              <div class="admin-field">
+                <label>Product Name</label>
+                <input name="name" type="text" placeholder="e.g., Kovilpatti Kadalai Mittai" required />
+              </div>
+            </div>
+
+            <div class="admin-row">
+              <div class="admin-field">
+                <label>Category</label>
+                <select name="category_id" id="product-category" required>
+                  <option value="">Select...</option>
+                </select>
+              </div>
+              <div class="admin-field">
+                <label>Subcategory</label>
+                <select name="subcategory_id" id="product-subcategory">
+                  <option value="">None (only if product is not under a sub-section)</option>
+                </select>
+                <p class="admin-field-note">After choosing Category, only matching subcategories stay visible.</p>
+              </div>
+            </div>
+
+            <div class="admin-row-3">
+              <div class="admin-field">
+                <label>Base Price (₹)</label>
+                <input name="price" type="number" min="1" step="0.01" value="100" required />
+              </div>
+              <div class="admin-field">
+                <label>Weights/Volume (comma separated)</label>
+                <input name="weights" type="text" value="250GMS, 500GMS, 1KG" required />
+              </div>
+              <div class="admin-field">
+                <label>Rating</label>
+                <input name="rating" type="number" min="1" max="5" step="0.1" value="4.5" required />
+              </div>
+            </div>
+
+            <div class="admin-row-1">
+              <div class="admin-field">
+                <label>Image Filename or URL</label>
+                <input name="image" type="text" placeholder="e.g., sweets1.jpg or https://example.com/photo.jpg" />
+                <p class="admin-field-note">
+                  Enter a filename that already exists in the project's <code>image/</code> folder, or a full image URL.
+                  Since this is now a plain HTML/CSS/JS site (no server), files can't be uploaded from this form —
+                  copy the image into the <code>image/</code> folder yourself first, then reference its filename here.
+                </p>
+              </div>
+            </div>
+
+            <div class="admin-row-1">
+              <div class="admin-field">
+                <label>Description</label>
+                <textarea name="description" placeholder="Enter product description..." required></textarea>
+              </div>
+            </div>
+
+            <div class="admin-actions">
+              <button class="btn-admin primary" type="submit" id="submit-btn">Save Product</button>
+              <button class="btn-admin" type="button" id="cancel-edit-btn" style="display:none;">Cancel Edit</button>
+              <button class="btn-admin" type="reset" id="reset-btn">Reset</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <h2><i class="fas fa-list"></i> Existing Products</h2>
+          <table class="admin-table">
+            <thead>
+              <tr><th>Product Name</th><th>Category</th><th>Subcategory</th><th>Price</th><th>Action</th></tr>
+            </thead>
+            <tbody id="products-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/data-store.js"></script>
+  <script src="./admin.js"></script>
+  <script>
+    (function () {
+      const { h, showFlash, renderFlash, setActiveNav } = window.BGN_ADMIN;
+      setActiveNav('products');
+      renderFlash();
+
+      const form = document.getElementById('form-add-product');
+      const catSelect = document.getElementById('product-category');
+      const subSelect = document.getElementById('product-subcategory');
+      const heading = document.getElementById('form-heading');
+      const submitBtn = document.getElementById('submit-btn');
+      const cancelBtn = document.getElementById('cancel-edit-btn');
+
+      function populateCategorySelect() {
+        const cats = BGN_DATA.getCategories();
+        catSelect.innerHTML = '<option value="">Select...</option>' +
+          cats.map(c => `<option value="${c.id}">${h(c.name)}</option>`).join('');
+      }
+
+      function populateSubSelect(selectedCategoryId, selectedSubId) {
+        const allSubs = BGN_DATA.getSubcategories();
+        const cats = BGN_DATA.getCategories();
+        const catName = {};
+        cats.forEach(c => { catName[c.id] = c.name; });
+
+        subSelect.innerHTML = '<option value="">None (only if product is not under a sub-section)</option>' +
+          allSubs.map(s => {
+            const visible = !selectedCategoryId || Number(s.category_id) === Number(selectedCategoryId);
+            const selected = selectedSubId && Number(s.id) === Number(selectedSubId) ? 'selected' : '';
+            return `<option value="${s.id}" data-category-id="${s.category_id}" style="display:${visible ? '' : 'none'}" ${selected}>${h(catName[s.category_id])} — ${h(s.name)}</option>`;
+          }).join('');
+      }
+
+      catSelect.addEventListener('change', () => populateSubSelect(catSelect.value, null));
+
+      function renderProducts() {
+        const products = BGN_DATA.getProducts();
+        const tbody = document.getElementById('products-tbody');
+        if (!products.length) {
+          tbody.innerHTML = '<tr><td colspan="5">No products yet.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = products.map(p => `
+          <tr>
+            <td><b>${h(p.name)}</b></td>
+            <td>${h(p.category_name || '')}</td>
+            <td>${h(p.subcategory_name || 'None')}</td>
+            <td>₹${h(p.price)}</td>
+            <td>
+              <div class="action-btns">
+                <a class="btn-admin primary" href="#" data-edit="${p.id}"><i class="fas fa-edit"></i> Edit</a>
+                <a class="btn-admin danger" href="#" data-delete="${p.id}"><i class="fas fa-trash"></i> Delete</a>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      function enterEditMode(product) {
+        form.elements['product_id'].value = product.id;
+        form.elements['name'].value = product.name;
+        form.elements['price'].value = product.price;
+        form.elements['weights'].value = product.weights;
+        form.elements['rating'].value = product.rating;
+        form.elements['image'].value = product.image || '';
+        form.elements['description'].value = product.description || '';
+        catSelect.value = product.category_id;
+        populateSubSelect(product.category_id, product.subcategory_id);
+
+        heading.innerHTML = '<i class="fas fa-box"></i> Edit Product: ' + h(product.name);
+        submitBtn.textContent = 'Update Product';
+        cancelBtn.style.display = '';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function exitEditMode() {
+        form.reset();
+        form.elements['product_id'].value = '';
+        populateSubSelect(null, null);
+        heading.innerHTML = '<i class="fas fa-box"></i> Add New Product';
+        submitBtn.textContent = 'Save Product';
+        cancelBtn.style.display = 'none';
+      }
+
+      cancelBtn.addEventListener('click', exitEditMode);
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = form.elements['product_id'].value;
+        const payload = {
+          category_id: form.elements['category_id'].value,
+          subcategory_id: form.elements['subcategory_id'].value || null,
+          name: form.elements['name'].value,
+          description: form.elements['description'].value,
+          rating: form.elements['rating'].value,
+          price: form.elements['price'].value,
+          weights: form.elements['weights'].value,
+          image: form.elements['image'].value
+        };
+        const result = id ? BGN_DATA.updateProduct(id, payload) : BGN_DATA.addProduct(payload);
+        showFlash(result.success ? 'success' : 'error', result.message);
+        window.location.reload();
+      });
+
+      document.getElementById('products-tbody').addEventListener('click', (e) => {
+        const editEl = e.target.closest('[data-edit]');
+        const delEl = e.target.closest('[data-delete]');
+        if (editEl) {
+          e.preventDefault();
+          const product = BGN_DATA.getProductById(editEl.getAttribute('data-edit'));
+          if (product) enterEditMode(product);
+          return;
+        }
+        if (delEl) {
+          e.preventDefault();
+          if (!confirm('Delete this product?')) return;
+          const result = BGN_DATA.deleteProduct(delEl.getAttribute('data-delete'));
+          showFlash(result.success ? 'success' : 'error', result.message);
+          window.location.reload();
+        }
+      });
+
+      populateCategorySelect();
+      populateSubSelect(null, null);
+      renderProducts();
+    })();
+  </script>
+</body>
+</html>

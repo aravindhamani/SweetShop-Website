@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Payment - Arun Sweets</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --brand: #b91c1c; --brand-light: #fef2f2; --bg: #f3f4f6; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg); display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 2rem 0; }
+        .payment-container { background: #fff; width: 100%; max-width: 500px; padding: 2.5rem; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); }
+        .header { text-align: center; margin-bottom: 2rem; }
+        .header h1 { font-size: 24px; color: #111827; }
+        .header p { color: #6b7280; font-size: 14px; margin-top: 5px; }
+        
+        .tabs { display: flex; gap: 10px; margin-bottom: 2rem; }
+        .tab-btn { flex: 1; padding: 12px; border: 1px solid #d1d5db; background: #fff; border-radius: 8px; cursor: pointer; font-weight: 600; color: #4b5563; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .tab-btn.active { border-color: var(--brand); background: var(--brand-light); color: var(--brand); }
+        
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* QR Code Style */
+        .qr-box { text-align: center; padding: 20px; border: 2px dashed #d1d5db; border-radius: 12px; margin-bottom: 1.5rem; }
+        .qr-box img { width: 200px; height: 200px; margin-bottom: 1rem; border-radius: 8px; }
+        .qr-box p { font-size: 14px; color: #4b5563; font-weight: 500; }
+
+        /* Card Form Style */
+        .input-group { margin-bottom: 1.25rem; }
+        .input-group label { display: block; font-size: 14px; font-weight: 500; color: #374151; margin-bottom: 0.5rem; }
+        .input-group input { width: 100%; padding: 0.75rem 1rem; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; outline: none; transition: 0.2s; }
+        .input-group input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.1); }
+        .row { display: flex; gap: 15px; }
+
+        .pay-btn { width: 100%; background: var(--brand); color: #fff; border: none; padding: 1rem; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; transition: 0.2s; display: flex; justify-content: center; align-items: center; gap: 10px; }
+        .pay-btn:hover { background: #991b1b; }
+        .pay-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+        
+        .secure-badge { text-align: center; margin-top: 1.5rem; color: #15803d; font-size: 13px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    </style>
+</head>
+<body>
+
+    <div class="payment-container">
+        <div class="header">
+            <h1>Complete Your Payment</h1>
+            <p id="total-amount-display">Amount to Pay: <b>₹0.00</b></p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-target="qr-tab"><i class="fas fa-qrcode"></i> Scan QR</button>
+            <button class="tab-btn" data-target="card-tab"><i class="fas fa-credit-card"></i> Card</button>
+        </div>
+
+        <div id="qr-tab" class="tab-content active">
+            <div class="qr-box">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=BGN_SWEETS_PAYMENT" alt="UPI QR Code">
+                <p>Scan with any UPI App (GPay, PhonePe, Paytm)</p>
+            </div>
+            <button class="pay-btn qr-pay-btn"><i class="fas fa-check-circle"></i> I have paid via QR</button>
+        </div>
+
+        <div id="card-tab" class="tab-content">
+            <form id="card-form">
+                <div class="input-group">
+                    <label>Cardholder Name</label>
+                    <input type="text" placeholder="Name on card" required>
+                </div>
+                <div class="input-group">
+                    <label>Card Number</label>
+                    <input type="text" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                </div>
+                <div class="row">
+                    <div class="input-group" style="flex: 1;">
+                        <label>Expiry Date</label>
+                        <input type="text" placeholder="MM/YY" maxlength="5" required>
+                    </div>
+                    <div class="input-group" style="flex: 1;">
+                        <label>CVV</label>
+                        <input type="password" placeholder="123" maxlength="3" required>
+                    </div>
+                </div>
+                <button type="submit" class="pay-btn card-pay-btn"><i class="fas fa-lock"></i> Pay Securely</button>
+            </form>
+        </div>
+        
+        <div class="secure-badge">
+            <i class="fas fa-shield-alt"></i> 100% Secure & Encrypted Payment
+        </div>
+    </div>
+
+    <script src="js/auth-local.js"></script>
+    <script>
+        // Check if we are logged in
+        // Migrated from PHP: previously fetch('api/auth.php?action=check')
+        async function checkAuth() {
+            const data = await BGN_AUTH.request({ action: 'check' });
+            if (!data.logged_in) {
+                window.location.href = 'register.html?redirect=payment.html';
+            }
+        }
+        checkAuth();
+
+        // Display Cart Total
+        let cart = JSON.parse(localStorage.getItem('bgNaiduCart')) || [];
+        let total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+        document.getElementById('total-amount-display').innerHTML = `Amount to Pay: <b>₹${total.toFixed(2)}</b>`;
+
+        // Tab Switching Logic
+        const tabs = document.querySelectorAll('.tab-btn');
+        const contents = document.querySelectorAll('.tab-content');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                contents.forEach(c => c.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById(tab.getAttribute('data-target')).classList.add('active');
+            });
+        });
+
+        // Save the completed order so it shows up under "My Orders" on the
+        // home page (localStorage key: arunSweetsOrders).
+        function saveOrder() {
+            if (!cart.length) return;
+
+            let orders = [];
+            try {
+                orders = JSON.parse(localStorage.getItem('arunSweetsOrders')) || [];
+            } catch (e) {
+                orders = [];
+            }
+
+            const now = new Date();
+            const orderId = 'AS' + now.getTime().toString().slice(-6);
+            const deliveryDate = new Date(now.getTime() + 3 * 24 * 60 * 60 * 1000);
+            const dateOpts = { day: 'numeric', month: 'short', year: 'numeric' };
+
+            const order = {
+                id: orderId,
+                date: now.toISOString(),
+                dateDisplay: now.toLocaleDateString('en-IN', dateOpts),
+                items: cart,
+                total: total,
+                deliveryEstimate: deliveryDate.toLocaleDateString('en-IN', dateOpts)
+            };
+
+            orders.push(order);
+            localStorage.setItem('arunSweetsOrders', JSON.stringify(orders));
+        }
+
+        // Simulate Payment Processing
+        function processPayment(btn) {
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Processing Payment...';
+            
+            setTimeout(() => {
+                // Save the order, then clear cart on success
+                saveOrder();
+                localStorage.removeItem('bgNaiduCart');
+                window.location.href = 'success.html';
+            }, 2500);
+        }
+
+        document.querySelector('.qr-pay-btn').addEventListener('click', function() {
+            processPayment(this);
+        });
+
+        document.getElementById('card-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            processPayment(this.querySelector('.card-pay-btn'));
+        });
+    </script>
+</body>
+</html>

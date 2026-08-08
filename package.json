@@ -1,0 +1,13 @@
+{
+  "name": "clone-website",
+  "version": "2.0.0",
+  "description": "BGN Sweets clone - pure HTML/CSS/JS (no PHP/MySQL)",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python -m http.server 5500",
+    "start": "python -m http.server 5500"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

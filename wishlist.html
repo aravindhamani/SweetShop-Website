@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wishlist | Arun Sweets</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="announcement-bar">
+        FESTIVE OFFER: GET 10% OFF ON ORDERS ABOVE ₹1000 | USE CODE: SWEET10
+    </div>
+
+    <header class="header" id="main-header">
+        <div class="container">
+            <div class="header-inner">
+                <div class="mobile-menu-btn" id="mobile-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+
+                <a href="index.html" class="logo" aria-label="Arun Sweets Home">
+                    <img src="image/arun-logo.png" alt="Arun Sweets" class="logo-image">
+                    <span class="logo-subtext">Sweets &amp; Snacks</span>
+                </a>
+
+                <nav class="desktop-nav">
+                    <ul>
+                        <li><a href="index.html">HOME</a></li>
+                        <li><a href="sweets.html">SWEETS</a></li>
+                        <li><a href="sweets.html?cat=snacks">SAVOURIES</a></li>
+                        <li><a href="sweets.html?cat=bakes">BAKES</a></li>
+                        <li><a href="sweets.html?cat=podi-thokku">PODI &amp; THOKKU</a></li>
+                        <li><a href="sweets.html?cat=gifts" class="highlight-link">GIFTS</a></li>
+                        <li><a href="about.html">ABOUT US</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-icons">
+                    <a href="sweets.html" class="icon-link drop-hidden"><i class="fas fa-search"></i></a>
+                    <a href="login.html" class="icon-link drop-hidden" aria-label="Login"><i class="far fa-user"></i></a>
+                    <a href="wishlist.html" class="icon-link wishlist-icon drop-hidden" aria-label="Wishlist">
+                        <i class="far fa-heart"></i>
+                        <span class="badge badge-pink">0</span>
+                    </a>
+                    <a href="cart.html" class="icon-link cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="badge badge-brand" id="header-cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="mobile-sidebar" id="mobile-sidebar">
+            <div class="sidebar-header">
+                <h3>Menu</h3>
+                <button id="close-sidebar"><i class="fas fa-times"></i></button>
+            </div>
+            <ul class="mobile-nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="sweets.html">Sweets</a></li>
+                <li><a href="sweets.html?cat=snacks">Savouries</a></li>
+                <li><a href="sweets.html?cat=bakes">Bakes</a></li>
+                <li><a href="sweets.html?cat=podi-thokku">Podi &amp; Thokku</a></li>
+                <li><a href="sweets.html?cat=gifts" class="highlight-link">Gifts</a></li>
+                <li><a href="about.html">About Us</a></li>
+            </ul>
+        </div>
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    </header>
+
+    <section class="py-section home-section">
+        <div class="container">
+            <div class="home-title-row">
+                <h2 class="home-section-title">Your Wishlist</h2>
+            </div>
+
+            <div class="products-grid" id="wishlist-grid">
+                <!-- Rendered by script.js -->
+            </div>
+        </div>
+    </section>
+
+    <script src="js/data-store.js"></script>
+    <script src="js/auth-local.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
+

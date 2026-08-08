@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Sweets &amp; Snacks | Arun Sweets</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="announcement-stack" aria-label="Store notices">
+        <div class="announcement-bar announcement-bar--dark">
+            Orders placed after 6PM on Fridays will be dispatched on Monday morning. Inside Tamil Nadu delivery: expected within 2 days.
+        </div>
+        <div class="announcement-bar">
+            FESTIVE OFFER: GET 10% OFF ON ORDERS ABOVE ₹1000 | USE CODE: SWEET10
+        </div>
+    </div>
+
+    <header class="header" id="main-header">
+        <div class="container">
+            <div class="header-inner">
+                <div class="mobile-menu-btn" id="mobile-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+
+                <a href="index.html" class="logo" aria-label="Arun Sweets Home">
+                    <img src="image/arun-logo.png" alt="Arun Sweets" class="logo-image">
+                    <span class="logo-subtext">Sweets &amp; Snacks</span>
+                </a>
+
+                <nav class="desktop-nav">
+                    <ul>
+                        <li><a href="index.html">HOME</a></li>
+                        <li class="nav-dropdown">
+                            <a href="sweets.html?cat=sweets" class="active">SWEETS <i class="fas fa-chevron-down text-xs"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="sweets.html?sub=assorted">Assorted Sweets</a></li>
+                                <li><a href="sweets.html?sub=kovilpatti">Kovilpatti Sweets</a></li>
+                                <li><a href="sweets.html?product=kovilpatti-kadalai-mittai">Kovilpatti Kadalai Mittai</a></li>
+                                <li><a href="sweets.html">Majestic Badam Pista &amp; Cashew Sweets</a></li>
+                                <li><a href="sweets.html">Elite Ghee Sweets</a></li>
+                                <li><a href="sweets.html">Halwa Variety</a></li>
+                                <li><a href="sweets.html">Milk Sweets</a></li>
+                                <li><a href="sweets.html">Saffron &amp; Ghee</a></li>
+                                <li><a href="sweets.html">Traditional Sweets</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="sweets.html?cat=snacks">SAVORIES</a></li>
+                        <li class="nav-dropdown">
+                            <a href="sweets.html?cat=bakes">BAKES <i class="fas fa-chevron-down text-xs"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="sweets.html?cat=bakes">Breads &amp; Cakes</a></li>
+                                <li><a href="sweets.html?cat=bakes">Cookies &amp; Rusks</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="sweets.html?cat=podi-thokku">PODI &amp; THOKKU</a></li>
+                        <li><a href="sweets.html?cat=gifts" class="highlight-link">GIFTING</a></li>
+                        <li><a href="index.html#my-orders-section" class="track-order-link">TRACK ORDER</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-icons">
+                    <a href="sweets.html" class="icon-link drop-hidden" aria-label="Search"><i class="fas fa-search"></i></a>
+                    <a href="login.html" class="icon-link drop-hidden" aria-label="Login"><i class="far fa-user"></i></a>
+                    <a href="wishlist.html" class="icon-link wishlist-icon drop-hidden" aria-label="Wishlist">
+                        <i class="far fa-heart"></i>
+                        <span class="badge badge-pink">0</span>
+                    </a>
+                    <a href="cart.html" class="icon-link cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="badge badge-brand" id="header-cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="header-search-wrap">
+            <div class="container">
+                <form class="ref-search-bar" id="header-search-form" action="sweets.html" method="get" role="search">
+                    <span class="ref-search-label">What Are You Looking For?</span>
+                    <label class="visually-hidden" for="search-collection">Collection</label>
+                    <select id="search-collection" name="cat" class="ref-search-select" aria-label="Filter by collection">
+                        <option value="">All Collection</option>
+                        <option value="sweets">Sweets</option>
+                        <option value="snacks">Savouries</option>
+                        <option value="bakes">Bakes</option>
+                        <option value="podi-thokku">Podi &amp; Thokku</option>
+                        <option value="gifts">Gifts</option>
+                    </select>
+                    <label class="visually-hidden" for="search-query">Search</label>
+                    <input type="search" id="search-query" name="q" class="ref-search-input" placeholder="Search our products…" autocomplete="off">
+                    <button type="submit" class="ref-search-btn"><i class="fas fa-search"></i> Search</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="mobile-sidebar" id="mobile-sidebar">
+            <div class="sidebar-header">
+                <h3>Menu</h3>
+                <button type="button" id="close-sidebar"><i class="fas fa-times"></i></button>
+            </div>
+            <ul class="mobile-nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="sweets.html?cat=sweets" class="active">Sweets</a></li>
+                <li><a href="sweets.html?cat=snacks">Savouries</a></li>
+                <li><a href="sweets.html?cat=bakes">Bakes</a></li>
+                <li><a href="sweets.html?cat=podi-thokku">Podi &amp; Thokku</a></li>
+                <li><a href="sweets.html?cat=gifts" class="highlight-link">Gifting</a></li>
+                <li><a href="index.html#my-orders-section" class="track-order-link">Track Order</a></li>
+            </ul>
+        </div>
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="collection-hero" id="collection-hero-banner">
+        <div class="container collection-hero-inner">
+            <h1 id="collection-hero-title">Explore All Our Delicious Sweets &amp; Treats</h1>
+            <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+                <a href="index.html"><i class="fas fa-home"></i></a>
+                <span class="bc-sep">›</span>
+                <span id="breadcrumb-current">Shop All</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Shop Categories Strip -->
+    <section class="shop-cats-section">
+        <div class="container">
+            <h2 class="shop-cats-title">Shop Categories</h2>
+            <div class="shop-cats-grid" id="shop-cats-grid">
+                <a href="sweets.html?cat=sweets" class="shop-cat-card" data-cat="sweets">
+                    <img src="image/Traditional%20Assorted%20Sweets.jpg" alt="Sweets">
+                    <div class="shop-cat-info">
+                        <strong>Sweets</strong>
+                        <span class="shop-cat-count" id="cnt-sweets">58 Items</span>
+                    </div>
+                </a>
+                <a href="sweets.html?cat=snacks" class="shop-cat-card" data-cat="snacks">
+                    <img src="image/Kara%20Boondi.jpg" alt="Savories">
+                    <div class="shop-cat-info">
+                        <strong>Savories</strong>
+                        <span class="shop-cat-count" id="cnt-snacks">36 Items</span>
+                    </div>
+                </a>
+                <a href="sweets.html?cat=bakes" class="shop-cat-card" data-cat="bakes">
+                    <img src="image/Ghee%20Cake.jpg" alt="Bakes">
+                    <div class="shop-cat-info">
+                        <strong>Bakes</strong>
+                        <span class="shop-cat-count" id="cnt-bakes">14 Items</span>
+                    </div>
+                </a>
+                <a href="sweets.html?cat=gifts" class="shop-cat-card" data-cat="gifts">
+                    <img src="image/Majestic%20Gift%20Box.avif" alt="Gifts">
+                    <div class="shop-cat-info">
+                        <strong>Gifts</strong>
+                        <span class="shop-cat-count" id="cnt-gifts">9 Items</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sweets Collection Section -->
+    <section class="collection-section py-section bg-light">
+        <div class="container">
+            <div class="collection-layout">
+                <!-- Sidebar -->
+                <aside class="collection-sidebar">
+                    <div class="sidebar-block">
+                        <h3 class="sidebar-title">Categories</h3>
+                        <ul class="sidebar-menu">
+                            <li class="has-sub" id="sidebar-sweets">
+                                <a href="sweets.html?cat=sweets" class="sidebar-cat-link">Sweets <i class="fas fa-plus toggle-icon"></i></a>
+                                <ul class="sub-menu">
+                                    <li><a href="sweets.html?sub=assorted">Assorted Sweets</a></li>
+                                    <li><a href="sweets.html?sub=kovilpatti">Kovilpatti Sweets</a></li>
+                                    <li><a href="sweets.html?sub=majestic">Majestic Badam Pista</a></li>
+                                    <li><a href="sweets.html?sub=elite">Elite Ghee Sweets</a></li>
+                                    <li><a href="sweets.html?sub=halwa">Halwa Variety</a></li>
+                                    <li><a href="sweets.html?sub=milk">Milk Sweets</a></li>
+                                    <li><a href="sweets.html?sub=traditional">Traditional Sweets</a></li>
+                                </ul>
+                            </li>
+                            <li class="has-sub" id="sidebar-snacks">
+                                <a href="sweets.html?cat=snacks" class="sidebar-cat-link">Savouries <i class="fas fa-plus toggle-icon"></i></a>
+                            </li>
+                            <li class="has-sub" id="sidebar-bakes">
+                                <a href="sweets.html?cat=bakes" class="sidebar-cat-link">Bakes <i class="fas fa-plus toggle-icon"></i></a>
+                                <ul class="sub-menu">
+                                    <li><a href="sweets.html?cat=bakes&sub=bread">Breads &amp; Cakes</a></li>
+                                    <li><a href="sweets.html?cat=bakes&sub=cookies">Cookies &amp; Rusks</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="sweets.html?cat=gifts" class="sidebar-cat-link">Gift Box</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Sidebar Promo Image -->
+                    <div class="sidebar-promo">
+                        <img src="image/Kadalai%20Urundai.jpg" alt="Sweet Makes Everything Delicious">
+                        <div class="sidebar-promo-label">Sweet Makes Everything Delicious</div>
+                    </div>
+                </aside>
+
+                <!-- Main Content -->
+                <div class="collection-main">
+                    <div class="collection-header">
+                        <div class="collection-title-row">
+                            <h2 id="collection-heading">Sweets</h2>
+                            <span class="result-count" id="result-count"></span>
+                        </div>
+                        <div class="collection-controls">
+                            <input type="text" id="product-search" placeholder="Search sweets..." class="search-input">
+                            <select class="sort-select" id="category-filter">
+                                <option value="">All Categories</option>
+                            </select>
+                            <select class="sort-select" id="subcategory-filter">
+                                <option value="">All Subcategories</option>
+                            </select>
+                            <select class="sort-select" id="sort-select">
+                                <option value="featured">Sort: Featured</option>
+                                <option value="price-asc">Price: Low to High</option>
+                                <option value="price-desc">Price: High to Low</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="products-grid collection-grid" id="sweets-collection-grid">
+                        <!-- Products dynamically rendered by script.js -->
+                    </div>
+
+                    <p class="seo-text" id="seo-text" style="display:none;"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                
+                <!-- Brand Info -->
+                <div class="footer-col brand-col">
+                    <a href="#" class="footer-logo">
+                        <span class="logo-text">Arun<span class="logo-highlight"> Sweets</span></span>
+                    </a>
+                    <p class="footer-desc">Rajapalayam's favourite sweet shop with 2 branches. Bringing you the authentic taste of tradition with every bite.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-angle-right"></i> About Us</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Contact Us</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Store Locator</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> FAQ</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Shipping Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Categories -->
+                <div class="footer-col">
+                    <h3>Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Assorted Sweets</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Traditional Sweets</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Elite Ghee Sweets</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Bread & Cakes</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Corporate Gifting</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <ul class="contact-info branch-contact-info">
+                        <li class="branch-heading">Branch 1</li>
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Near Old Bus Stand, Rajapalayam, Tamil Nadu</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <small>Phone</small>
+                                <a href="tel:+919843261759">+91 98432 61759</a>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <small>Email</small>
+                                <a href="mailto:arunsweets@gmail.com">arunsweets@gmail.com</a>
+                            </div>
+                        </li>
+                        <li class="branch-heading">Branch 2</li>
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Sankarapandiapuram, Rajapalayam, Tamil Nadu</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <small>Phone</small>
+                                <a href="tel:+919042378156">+91 90423 78156</a>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <small>Email</small>
+                                <a href="mailto:arunsweets@gmail.com">arunsweets@gmail.com</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p>&copy; <span id="year"></span> Arun Sweets. All rights reserved. Clone created for demonstration.</p>
+                <div class="payment-methods">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Rupay-Logo.png/800px-Rupay-Logo.png" alt="RuPay">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/2000px-Visa_Inc._logo.svg.png" alt="Visa">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/1280px-Mastercard-logo.svg.png" alt="Mastercard">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal-overlay" id="cart-modal">
+        <div class="cart-modal-content">
+            <div class="cart-modal-header">
+                <h3>JUST ADDED TO YOUR CART</h3>
+                <button class="close-modal" id="close-modal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="cart-modal-body">
+                <img src="" alt="Product" id="modal-product-img">
+                <div class="modal-product-details">
+                    <h4 id="modal-product-name">Product Name</h4>
+                    <div class="modal-product-price" id="modal-product-price">₹0.00</div>
+                    <div class="modal-product-qty">Qty: <span id="modal-product-qty-val">1</span></div>
+                </div>
+            </div>
+            <div class="cart-modal-footer">
+                <a href="cart.html" class="btn btn-primary modal-block-btn" style="text-align: center;">View Cart (<span id="modal-cart-count">1</span>)</a>
+                <button class="btn-link" id="continue-shopping">Continue shopping</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data-store.js"></script>
+    <script src="js/auth-local.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
